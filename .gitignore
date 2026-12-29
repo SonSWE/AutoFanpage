@@ -1,0 +1,15 @@
+# Office temporary files
+~$*.xlsx
+~$*.docx
+~$*.pptx
+
+# Secrets & credentials (never commit)
+.env
+.env.*
+*token*.json
+*secret*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
