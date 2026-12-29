@@ -51,5 +51,5 @@ Dự án quản lý trọn vòng đời Fanpage **Tiệm Hoa Nhà Cuaa (`@nhacua
 
 ## Lưu ý bảo mật
 
-- **Tuyệt đối không lưu** `page_access_token`, mật khẩu Facebook hay thông tin thẻ thanh toán trong thư mục dự án hoặc đẩy lên GitHub (`.gitignore` đã chặn sẵn `.env`, `*token*.json`, `*secret*.json`).
-- File cấu hình Meta Graph API được lưu riêng trên máy cục bộ ngoài repo.
+- File cấu hình Meta Graph API (`.config/nhacuaa_meta_api.json`) được đặt trong thư mục `.config/` của dự án để gọn gàng và tiện zip/chuyển máy, và **đã được chặn sẵn trong `.gitignore`** để không bao giờ bị đẩy lên Git/GitHub.
+- Tuyệt đối không chia sẻ thư mục `.config/`, mật khẩu Facebook hay thông tin thẻ thanh toán ra ngoài hoặc đẩy lên kho lưu trữ công khai.

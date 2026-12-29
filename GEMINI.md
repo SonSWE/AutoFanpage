@@ -47,17 +47,17 @@
 
 ## 3. Đăng bài & đặt lịch chính thống qua Meta Graph API
 
-### Thông tin kết nối (chỉ đọc từ máy cục bộ)
-- File cấu hình chứa `page_id`, `page_access_token` (loại Never-expiring) và `api_version` được lưu **ngoài workspace** tại:
-  `C:\Users\Admin - NC Store\.gemini\nhacuaa_meta_api.json` *(hoặc `~\.gemini\nhacuaa_meta_api.json`)*.
+### Thông tin kết nối (lưu trong project, bị chặn bởi `.gitignore`)
+- File cấu hình chứa `page_id`, `page_access_token` (loại Never-expiring) và `api_version` được lưu trong thư mục cấu hình của project:
+  `.config/nhacuaa_meta_api.json` *(dùng đường dẫn tương đối để khi zip/chuyển sang máy khác vẫn chạy ngay)*.
 - **Bảo mật bắt buộc:**
-  - Tuyệt đối **không** in hoặc lộ `page_access_token` ra màn hình chat hay lưu vào bất kỳ file nào trong `d:\AutoFanpage\`.
+  - Tuyệt đối **không** in hoặc lộ `page_access_token` ra màn hình chat, không copy token sang các file nội dung/code khác, và **không** commit/push `.config/nhacuaa_meta_api.json` lên Git (đã chặn sẵn trong `.gitignore`).
   - Tuyệt đối **không** dùng bot điều khiển Chrome để đăng bài hằng ngày (tránh vi phạm chính sách tự động hóa của Meta); luôn ưu tiên gọi **Meta Graph API** chính thức.
   - **Luôn chờ người dùng duyệt** nội dung + ảnh và ra lệnh rõ ràng (VD: *"đăng bài này đi"*, *"đặt lịch bài này lúc 20:00 hôm nay"*) trước khi gọi API đăng bài.
   - Khi chạy lệnh Python để gọi Graph API hoặc cập nhật Excel, chạy trực tiếp qua stdin (`@' ... '@ | python -`) để **không để lại bất kỳ file mã nguồn tạm nào** trong thư mục làm việc.
 
 ### Cách gọi Meta Graph API khi người dùng yêu cầu đăng / đặt lịch
-Đọc `page_id`, `page_access_token`, `api_version` (mặc định `v21.0`) từ `~\.gemini\nhacuaa_meta_api.json`:
+Đọc `page_id`, `page_access_token`, `api_version` (mặc định `v21.0`) từ `.config/nhacuaa_meta_api.json` tại thư mục workspace:
 
 1. **Bài chỉ có chữ (Text only):**
    - `POST https://graph.facebook.com/{api_version}/{page_id}/feed`

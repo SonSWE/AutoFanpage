@@ -8,6 +8,8 @@
 .env.*
 *token*.json
 *secret*.json
+nhacuaa_meta_api.json
+.config/
 
 # OS files
 .DS_Store
